@@ -40,7 +40,8 @@ resource "aws_securityhub_organization_admin_account" "this" {
 resource "aws_securityhub_account" "this" {
   count = local.create_org_delegation ? 1 : 0
 
-  enable_default_standards = var.default_standards_enabled
+  enable_default_standards  = var.default_standards_enabled
+  control_finding_generator = var.control_finding_generator
 }
 
 # If we are running in the AWS Org designated administrator account, enable Security Hub and optionally enable standards
@@ -48,10 +49,10 @@ resource "aws_securityhub_account" "this" {
 module "security_hub" {
   count   = local.create_securityhub ? 1 : 0
   source  = "cloudposse/security-hub/aws"
-  version = "0.13.0"
-
+  version = "1.0.0"
 
   cloudwatch_event_rule_pattern_detail_type = var.cloudwatch_event_rule_pattern_detail_type
+  control_finding_generator                 = var.control_finding_generator
   finding_severity_labels                   = var.finding_severity_labels
   create_sns_topic                          = local.create_sns_topic
   enable_default_standards                  = var.default_standards_enabled
