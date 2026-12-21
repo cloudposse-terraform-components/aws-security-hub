@@ -161,6 +161,27 @@ variable "finding_aggregator_enabled" {
   default = true
 }
 
+variable "control_finding_generator" {
+  type        = string
+  description = <<-DOC
+  How Security Hub generates control findings in the account where this component enables it.
+
+  The possible values are:
+    - `SECURITY_CONTROL` - One finding per control check, across all enabled standards (consolidated control findings)
+    - `STANDARD_CONTROL` - One finding per control check for each enabled standard
+    - `null` - Leave the account's current setting unchanged
+
+  In an AWS Organization, member accounts follow the delegated administrator's setting, so set this on the delegated
+  administrator instance.
+  DOC
+  default     = null
+
+  validation {
+    condition     = var.control_finding_generator == null || contains(["SECURITY_CONTROL", "STANDARD_CONTROL"], coalesce(var.control_finding_generator, "SECURITY_CONTROL"))
+    error_message = "control_finding_generator must be SECURITY_CONTROL, STANDARD_CONTROL or null."
+  }
+}
+
 variable "finding_aggregator_linking_mode" {
   description = <<-DOC
   Linking mode to use for the finding aggregator.

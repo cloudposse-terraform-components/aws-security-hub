@@ -259,6 +259,22 @@ usage: |-
   `SUPPRESSED` with a note containing `disabled_reason`. New findings are suppressed immediately; existing findings are
   re-evaluated by Security Hub (typically within 12–24 hours).
 
+  ### Example: Consolidated control findings
+
+  Set `control_finding_generator` to `SECURITY_CONTROL` on the delegated administrator instance to get one finding per
+  control check instead of one per enabled standard. Member accounts follow the delegated administrator's setting. The
+  default `null` leaves the current setting unchanged.
+
+  ```yaml
+  # core-use1-security
+  components:
+    terraform:
+      aws-security-hub/delegated-administrator:
+        vars:
+          enabled: true
+          control_finding_generator: SECURITY_CONTROL
+  ```
+
   ### Variable reference
 
   | Field             | Required | Description                                                                                                                                                       |
